@@ -65,6 +65,7 @@
     steam
 
     # Communications
+    discord
     element-desktop
     signal-desktop
     slack
