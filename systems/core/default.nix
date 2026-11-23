@@ -57,6 +57,7 @@
     # User other
     bitwarden-desktop
     spotify
+    proton-vpn
 
     # Gaming
     dolphin-emu
@@ -82,10 +83,13 @@
     # Development
     clang
     deno
+    fish-lsp
     lua
     lua-language-server
     nil
     nixd
+    neovim
+    tree-sitter
     typst
     vscode
     zed-editor-fhs

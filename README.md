@@ -1,3 +1,3 @@
 # nix-flix
 
-My Nix(OS) config
+My Nix(OS) configuration
