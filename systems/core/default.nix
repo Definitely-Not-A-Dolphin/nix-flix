@@ -53,6 +53,7 @@
     firefox
     fuzzel
     kdePackages.okular
+    libwacom
 
     # User other
     bitwarden-desktop
@@ -98,6 +99,7 @@
     bandcampsync
 
     # Misc
+    aseprite
     cmatrix
     fastfetch
     microfetch

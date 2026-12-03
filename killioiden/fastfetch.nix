@@ -4,11 +4,16 @@
     enable = true;
     settings = {
       logo = {
-        type = "auto";
         height = 20;
         padding = {
           top = 1;
           bottom = 1;
+          left = 2;
+          right = 2;
+        };
+        source = "~/nix-flix/misc/KGC.txt";
+        color = {
+          "1" = "#FF0000";
         };
       };
       display = {
