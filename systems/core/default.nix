@@ -94,6 +94,9 @@
     vscode
     zed-editor-fhs
 
+    # Music
+    bandcampsync
+
     # Misc
     cmatrix
     fastfetch
