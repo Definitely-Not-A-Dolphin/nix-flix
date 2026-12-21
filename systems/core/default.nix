@@ -13,9 +13,9 @@
   boot = {
     binfmt.emulatedSystems = [ "aarch64-linux" ];
     kernelPackages = pkgs.linuxPackages_latest;
-    kernelParams = [
-      "cfg80211.ieee80211_regdom=US"
-    ];
+    extraModprobeConfig = ''
+      options cfg80211 ieee80211_regdom=DE
+    '';
     loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
