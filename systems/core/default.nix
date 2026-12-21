@@ -65,6 +65,7 @@
     r2modman
     prismlauncher
     steam
+    steamvr-linux-fixes
 
     # Communications
     discord
