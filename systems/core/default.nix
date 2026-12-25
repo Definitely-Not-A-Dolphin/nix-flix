@@ -62,6 +62,7 @@
 
     # Gaming
     dolphin-emu
+    minecraft
     r2modman
     prismlauncher
     steam
