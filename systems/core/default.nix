@@ -78,7 +78,7 @@
     # WM
     hyprland
     hyprshot
-    noctalia-shell
+    noctalia
     nwg-displays
     wayland
 
@@ -100,7 +100,7 @@
     bandcampsync
 
     # Misc
-    aseprite
+    #aseprite
     cmatrix
     fastfetch
     microfetch
