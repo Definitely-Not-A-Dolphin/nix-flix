@@ -6,22 +6,19 @@
     programs.noctalia = {
       enable = true;
       plugins = {
-        sources = [
+        enabled = [ "noctalia/screen_recorder" ];
+        source = [
           {
+            name = "official";
+            kind = "path";
+            location = "${inputs.noctalia-plugins}";
             enabled = true;
-            name = "Official Noctalia Plugins";
-            url = "https://github.com/noctalia-dev/noctalia-plugins";
           }
         ];
-        states.catwalk = {
-          enabled = true;
-          sourceUrl = "https://github.com/noctalia-dev/noctalia-plugins";
-        };
-        version = 2;
       };
-      pluginSettings.catwalk = {
-        hideBackground = true;
-        minimumThreshold = 25;
+      plugin_settings."noctalia/screen_recorder" = {
+        frame_rate = 30;
+        show_cursor = false;
       };
       settings = {
         appLauncher = {
