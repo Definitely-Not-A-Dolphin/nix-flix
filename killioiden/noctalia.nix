@@ -3,7 +3,7 @@
   home-manager.users.killioiden = {
     imports = [ inputs.noctalia.homeModules.default ];
 
-    programs.noctalia-shell = {
+    programs.noctalia = {
       enable = true;
       plugins = {
         sources = [
