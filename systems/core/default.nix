@@ -79,6 +79,7 @@
     hyprland
     hyprshot
     noctalia
+    noctalia-greeter
     nwg-displays
     wayland
 

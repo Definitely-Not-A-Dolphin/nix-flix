@@ -1,25 +1,10 @@
-{ config, inputs, ... }:
+{ inputs, ... }:
 {
   home-manager.users.killioiden = {
     imports = [ inputs.noctalia.homeModules.default ];
 
     programs.noctalia = {
       enable = true;
-      # plugins = {
-      #   enabled = [ "noctalia/screen_recorder" ];
-      #   source = [
-      #     {
-      #       name = "official";
-      #       kind = "path";
-      #       location = "${inputs.noctalia-plugins}";
-      #       enabled = true;
-      #     }
-      #   ];
-      # };
-      # plugin_settings."noctalia/screen_recorder" = {
-      #   frame_rate = 30;
-      #   show_cursor = false;
-      # };
       settings = {
         appLauncher = {
           autoPasteClipboard = false;
@@ -64,6 +49,7 @@
           autoShowDelay = 150;
           backgroundOpacity = 0.93;
           barType = "floating";
+          capsule = true;
           capsuleColorKey = "none";
           capsuleOpacity = 1;
           contentPadding = 2;
@@ -82,6 +68,7 @@
           monitors = [ ];
           mouseWheelAction = "none";
           mouseWheelWrap = true;
+          order = [ "widgets" ];
           outerCorners = true;
           position = "top";
           reverseScroll = false;
@@ -92,31 +79,20 @@
           showCapsule = true;
           showOnWorkspaceSwitch = true;
           showOutline = false;
+          thingeymabob = 3;
           useSeparateOpacity = false;
-          widgetSpacing = 6;
+          widgetSpacing = 12;
           widgets = {
-            center = [
-              {
-                characterCount = 2;
-                colorizeIcons = false;
-                emptyColor = "secondary";
-                enableScrollWheel = true;
-                focusedColor = "primary";
-                followFocusedScreen = false;
-                fontWeight = "bold";
-                groupedBorderOpacity = 1;
-                hideUnoccupied = false;
-                iconScale = 0.8;
-                id = "Workspace";
-                labelMode = "index";
-                occupiedColor = "secondary";
-                pillSize = 0.6;
-                showApplications = false;
-                showApplicationsHover = false;
-                showBadge = true;
-                showLabelsOnlyWhenOccupied = true;
-                unfocusedIconsOpacity = 1;
-              }
+            capsule = true;
+            center = [ "workspaces" ];
+            end = [
+              "media"
+              "clipboard"
+              "bluetooth"
+              "brightness"
+              "battery"
+              "control-center"
+              "session"
             ];
             left = [
               {
@@ -233,6 +209,14 @@
                 useDistroLogo = false;
               }
             ];
+            start = [
+              "clock"
+              "launcher"
+              "wallpaper"
+              "cpu"
+              "temp"
+              "ram"
+            ];
           };
         };
         brightness = {
@@ -299,32 +283,16 @@
           position = "close_to_bar_button";
           shortcuts = {
             left = [
-              {
-                id = "Network";
-              }
-              {
-                id = "Bluetooth";
-              }
-              {
-                id = "WallpaperSelector";
-              }
-              {
-                id = "NoctaliaPerformance";
-              }
+              { id = "Network"; }
+              { id = "Bluetooth"; }
+              { id = "WallpaperSelector"; }
+              { id = "NoctaliaPerformance"; }
             ];
             right = [
-              {
-                id = "Notifications";
-              }
-              {
-                id = "PowerProfile";
-              }
-              {
-                id = "KeepAwake";
-              }
-              {
-                id = "NightLight";
-              }
+              { id = "Notifications"; }
+              { id = "PowerProfile"; }
+              { id = "KeepAwake"; }
+              { id = "NightLight"; }
             ];
           };
         };
@@ -334,37 +302,6 @@
           gridSnapScale = false;
           monitorWidgets = [ ];
           overviewEnabled = true;
-        };
-        dock = {
-          animationSpeed = 1;
-          backgroundOpacity = 1;
-          colorizeIcons = false;
-          deadOpacity = 0.6;
-          displayMode = "auto_hide";
-          dockType = "floating";
-          enabled = true;
-          floatingRatio = 1;
-          groupApps = false;
-          groupClickAction = "cycle";
-          groupContextMenuMode = "extended";
-          groupIndicatorStyle = "dots";
-          inactiveIndicators = false;
-          indicatorColor = "primary";
-          indicatorOpacity = 0.6;
-          indicatorThickness = 3;
-          launcherIcon = "";
-          launcherIconColor = "none";
-          launcherPosition = "end";
-          launcherUseDistroLogo = false;
-          monitors = [ ];
-          onlySameOutput = true;
-          pinnedApps = [ ];
-          pinnedStatic = false;
-          position = "bottom";
-          showDockIndicator = false;
-          showLauncherIcon = false;
-          sitOnFrame = false;
-          size = 1;
         };
         general = {
           allowPanelsOnScreenWithoutBar = true;
@@ -435,16 +372,17 @@
           enabled = true;
           fadeDuration = 1;
           lockCommand = "";
-          lockTimeout = if config.networking.hostName == "two" then 36000 else 600;
+          lockTimeout = 600;
           resumeLockCommand = "";
           resumeScreenOffCommand = "";
           resumeSuspendCommand = "";
           screenOffCommand = "";
-          screenOffTimeout = if config.networking.hostName == "two" then 36000 else 600;
+          screenOffTimeout = 600;
           suspendCommand = "";
-          suspendTimeout = if config.networking.hostName == "two" then 36000 else 1800;
+          suspendTimeout = 1800;
         };
         location = {
+          address = "Den Haag, Nederland";
           analogClockInCalendar = false;
           autoLocate = false;
           firstDayOfWeek = -1;
@@ -459,6 +397,119 @@
           weatherEnabled = true;
           weatherShowEffects = true;
           weatherTaliaMascotAlways = false;
+        };
+        lockscreen_widgets = {
+          enabled = true;
+          grid = {
+            cell_size = 24;
+            major_interval = 4;
+            visible = true;
+          };
+          schema_version = 2;
+          widget = {
+            "lockscreen-login-box@DP-2" = {
+              box_height = 196;
+              box_width = 896;
+              cx = 1280;
+              cy = 1268;
+              output = "DP-2";
+              placement_height = 1440;
+              placement_width = 2560;
+              rotation = 0;
+              settings = {
+                background_color = "surface_container";
+                background_opacity = 0.88;
+                background_radius = 12;
+                center_password_text = false;
+                input_opacity = 1;
+                input_radius = 6;
+                layout = "regular";
+                show_caps_lock = true;
+                show_keyboard_layout = true;
+                show_login_button = true;
+                show_media = true;
+                show_media_controls = true;
+                show_password_reveal = true;
+                show_session_buttons = true;
+                show_unlock_hint = true;
+                show_weather = true;
+              };
+              type = "login_box";
+            };
+            "lockscreen-login-box@eDP-1" = {
+              box_height = 196;
+              box_width = 810;
+              cx = 720;
+              cy = 778;
+              output = "eDP-1";
+              placement_height = 960;
+              placement_width = 1440;
+              rotation = 0;
+              settings = {
+                background_color = "surface_container";
+                background_opacity = 0.88;
+                background_radius = 12;
+                center_password_text = false;
+                input_opacity = 1;
+                input_radius = 6;
+                layout = "regular";
+                show_caps_lock = true;
+                show_keyboard_layout = true;
+                show_login_button = true;
+                show_media = true;
+                show_media_controls = true;
+                show_password_reveal = true;
+                show_session_buttons = true;
+                show_unlock_hint = true;
+                show_weather = true;
+              };
+              type = "login_box";
+            };
+            lockscreen-widget-0000000000000001 = {
+              box_height = 192;
+              box_width = 384;
+              cx = 224;
+              cy = 144;
+              output = "DP-2";
+              placement_height = 1440;
+              placement_width = 2560;
+              rotation = 0;
+              settings = {
+                background = false;
+                clock_style = "digital";
+              };
+              type = "clock";
+            };
+            lockscreen-widget-0000000000000003 = {
+              box_height = 192;
+              box_width = 384;
+              cx = 224;
+              cy = 1200;
+              output = "DP-2";
+              placement_height = 1440;
+              placement_width = 2560;
+              rotation = 0;
+              type = "media_player";
+            };
+            lockscreen-widget-0000000000000004 = {
+              box_height = 0;
+              box_width = 0;
+              cx = 1280;
+              cy = 1071;
+              output = "DP-2";
+              placement_height = 1440;
+              placement_width = 2560;
+              rotation = 0;
+              type = "welcome";
+            };
+          };
+          widget_order = [
+            "lockscreen-login-box@eDP-1"
+            "lockscreen-login-box@DP-2"
+            "lockscreen-widget-0000000000000001"
+            "lockscreen-widget-0000000000000003"
+            "lockscreen-widget-0000000000000004"
+          ];
         };
         network = {
           bluetoothAutoConnect = true;
@@ -598,7 +649,9 @@
           showHeader = true;
           showKeybinds = true;
         };
-        settingsVersion = 59;
+        shell = {
+          avatar_path = "/home/killioiden/Pictures/wallpapers/Banger.jpg";
+        };
         systemMonitor = {
           batteryCriticalThreshold = 5;
           batteryWarningThreshold = 20;
@@ -626,6 +679,9 @@
           activeTemplates = [ ];
           enableUserTheming = false;
         };
+        theme = {
+          source = "wallpaper";
+        };
         ui = {
           boxBorderEnabled = false;
           fontDefault = "DejaVu Sans";
@@ -642,6 +698,9 @@
         };
         wallpaper = {
           automationEnabled = false;
+          default = {
+            path = "/home/killioiden/Pictures/wallpapers/empty.jpg";
+          };
           directory = "/home/killioiden/Pictures/wallpapers";
           enableMultiMonitorDirectories = false;
           enabled = true;
@@ -649,6 +708,9 @@
           fillColor = "#000000";
           fillMode = "crop";
           hideWallpaperFilenames = false;
+          last = {
+            path = "/home/killioiden/Pictures/wallpapers/empty.jpg";
+          };
           linkLightAndDarkWallpapers = true;
           monitorDirectories = [ ];
           overviewBlur = 0.4;
