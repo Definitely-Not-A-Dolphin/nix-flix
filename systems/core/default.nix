@@ -6,7 +6,7 @@
     /etc/nixos/hardware-configuration.nix
     ./fonts.nix
     ./locale.nix
-    ./sddm.nix
+    ./noctalia-greeter.nix
     ./services.nix
   ];
 
