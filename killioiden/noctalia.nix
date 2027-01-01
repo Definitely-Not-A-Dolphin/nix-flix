@@ -12,6 +12,8 @@
             capsule = true;
             center = [ "workspaces" ];
             end = [
+              "tray"
+              "color-picker"
               "media"
               "clipboard"
               "bluetooth"
